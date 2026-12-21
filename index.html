@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>飞钓 · Fly Fishing — 抛投</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Cpath d=%27M3 22 Q16 2 29 12%27 stroke=%27%23e8d45a%27 stroke-width=%273%27 fill=%27none%27/%3E%3Ccircle cx=%2729%27 cy=%2712%27 r=%273%27 fill=%27%23fff%27/%3E%3C/svg%3E" />
+  <script type="module" crossorigin src="./assets/index-DHKPA-vv.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-BaTnQD0O.css">
+</head>
+<body>
+  <div id="app"></div>
+
+  <div id="hud">
+    <div id="crosshair"><div class="ring"></div></div>
+    <div id="aim"></div>
+
+    <div id="panel-left" class="panel">
+      <div class="title">飞钓 <span>Fly Fishing · v0.2 抛投 · 鳟鱼</span></div>
+      <div id="rig"></div>
+      <div id="lineinfo"></div>
+      <div id="env"></div>
+    </div>
+
+    <div id="panel-drift" class="panel">
+      <div class="label" id="drift-label">漂流 Drift</div>
+      <div id="drift-state">—</div>
+      <div class="meter" id="drag-meter"><div id="drag-bar"></div><span class="tick t1"></span><span class="tick t2"></span></div>
+      <div id="drift-detail"></div>
+    </div>
+
+    <div id="panel-rod" class="panel">
+      <div class="label">竿身负载 Rod load</div>
+      <div class="meter small"><div id="load-bar"></div></div>
+      <div id="rod-angle"></div>
+    </div>
+
+    <div id="maps">
+      <div class="mapbox">
+        <div class="label">河床与流速 · Riverbed &amp; current</div>
+        <canvas id="minimap" width="300" height="190"></canvas>
+      </div>
+      <div class="mapbox" id="profilebox">
+        <div class="label" id="profile-label">水下剖面 · Underwater profile</div>
+        <canvas id="profile" width="300" height="150"></canvas>
+      </div>
+    </div>
+
+    <div id="pip"></div>
+    <div id="gear" class="hidden"></div>
+    <div id="toasts"></div>
+    <div id="bite"></div>
+    <div id="catch" class="hidden"></div>
+    <div id="hint">按 <b>H</b> 显示操作说明</div>
+  </div>
+
+  <div id="help" class="overlay hidden">
+    <div class="card">
+      <h2>操作说明</h2>
+      <div class="cols">
+        <div>
+          <h3>抛投</h3>
+          <p><b>按住左键 + 鼠标上下</b> 手动控竿：往后拉 = 后抛，往前推 = 前抛。加速到干脆的停顿，等线在身后展开再前抛。</p>
+          <p><b>F</b> 辅助抛投到准星位置（真实物理，只是手的动作由程序完成；约 8–18 m 最稳）</p>
+          <p><b>按住 F</b> 连续前后假抛（线在空中展开、不落水，可用鼠标改方向）；<b>松开 F</b> 下一次前抛出线落水</p>
+          <p><b>G</b> 滚抛（Roll cast）</p>
+          <p><b>空格（按住）</b> 松开手中余线 → 放线（shoot）</p>
+          <p><b>Shift（按住）</b> 拉线（haul，快速收线增加线速）</p>
+          <p><b>滚轮</b> 抬 / 压竿尖</p>
+          <p><b>K</b> 装备：竿长、竿号、竿调、线号、毛钩（抛投会自动适应）</p>
+          <h3>鱼</h3>
+          <p><b>X</b> 扬竿刺鱼（看到鱼吃毛钩 / 浮标一动就刺；线太松刺不住）</p>
+          <p><b>E</b> 搏鱼时用轮收线（有卸力保护）· <b>Shift</b> 手拉线（无卸力，鱼冲时会切线）</p>
+          <p><b>Z（按住）</b> 压竿：竿尖压低，鱼不容易跳出水洗腮 · <b>− / =</b> 卸力大小</p>
+        </div>
+        <div>
+          <h3>漂流与线控</h3>
+          <p><b>R / T</b> 上游修线 / 下游修线（mend）</p>
+          <p><b>E（按住）</b> 收线 strip</p>
+          <p><b>Q（按住）</b> 从轮上拉线到手中</p>
+          <p><b>Tab（按住）</b> 摇轮：先收手里的余线，再收水里的线</p>
+          <p><b>1 / 2</b> 干毛钩 / 浮标若虫</p>
+          <p><b>[ / ]</b> 浮标到若虫的距离 −/+</p>
+          <h3>其他</h3>
+          <p><b>C</b> 第一 / 第三人称视角（第三人称能看到人物和线环）</p>
+          <p><b>鼠标</b> 环顾 · <b>右键</b> 望远 · <b>WASD</b> 涉水移动</p>
+          <p><b>V</b> 河床读水图层（等深线 + 流速）· <b>B</b> 风力 · <b>P</b> 暂停 · <b>H</b> 帮助</p>
+        </div>
+      </div>
+      <p class="tip">读水：注意深浅交界的 <i>接缝（seam）</i>、石头后面的 <i>缓流口袋</i> 和水面泡沫线——泡沫怎么漂，干毛钩就该怎么漂。出现拖拽（Drag）时试试上游修线。</p>
+      <button id="help-close">继续</button>
+    </div>
+  </div>
+
+  <div id="start" class="overlay">
+    <div class="card">
+      <h1>飞钓 · Fly Fishing</h1>
+      <p class="sub">第一视角 · 站在河里 · 真实物理抛投</p>
+      <p>你站在一条砾石河的浅滩上。上游是急流（riffle），面前是流道（run），下游是深潭（pool）。</p>
+      <p>按 <b>F</b> 先看一次辅助抛投，再按住 <b>左键</b> 用鼠标自己抛。</p>
+      <button id="start-btn">点击开始</button>
+      <p class="small">按 H 查看全部操作 · Esc 释放鼠标</p>
+    </div>
+  </div>
+
+</body>
+</html>
