@@ -14,8 +14,8 @@
   <title>飞钓 · Fly Fishing — 抛投</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Cpath d=%27M3 22 Q16 2 29 12%27 stroke=%27%23e8d45a%27 stroke-width=%273%27 fill=%27none%27/%3E%3Ccircle cx=%2729%27 cy=%2712%27 r=%273%27 fill=%27%23fff%27/%3E%3C/svg%3E" />
   <script data-goatcounter="https://flyfishing.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
-  <script type="module" crossorigin src="./assets/index-BNiJcBj0.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-BcUKXbN1.css">
+  <script type="module" crossorigin src="./assets/index-CCV622hB.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-vXmlwp91.css">
 </head>
 <body>
   <div id="app"></div>
@@ -59,6 +59,7 @@
     <div id="gear" class="hidden"></div>
     <div id="flybox" class="hidden"></div>
     <div id="toasts"></div>
+    <div id="guide" class="hidden"></div>
     <div id="bite"></div>
     <div id="catch" class="hidden"></div>
     <div id="hint">按 <b>H</b> 显示操作说明</div>
@@ -93,10 +94,10 @@
         <div>
           <h3>抛投</h3>
           <p><b>按住左键 + 鼠标上下</b> 手动控竿：往后拉 = 后抛，往前推 = 前抛。加速到干脆的停顿，等线在身后展开再前抛。</p>
-          <p><b>F</b> 辅助抛投到准星位置（真实物理，只是手的动作由程序完成；约 8–18 m 最稳）</p>
+          <p><b>F</b> 辅助抛投到准星位置（真实物理，只是手的动作由程序完成；约 8–18 m 最稳）。左手先从轮上拉出够用的线放在脚边，最后一竿松手，线从导环里射出去</p>
           <p><b>按住 F</b> 连续前后假抛（线在空中展开、不落水，可用鼠标改方向）；<b>松开 F</b> 下一次前抛出线落水</p>
           <p><b>G</b> 滚抛（Roll cast）</p>
-          <p><b>空格（按住）</b> 松开手中余线 → 放线（shoot）</p>
+          <p><b>空格（按住）</b> 松开手中余线 → 射线（shoot）：前抛停顿后松开，线从脚边被拉出去</p>
           <p><b>Shift（按住）</b> 拉线（haul，快速收线增加线速）</p>
           <p><b>滚轮</b> 抬 / 压竿尖</p>
           <p><b>I</b> 饵盒：换毛钩（干毛钩 / 若虫 / 飘带水蛭），选装不装飘（浮标）</p>
@@ -130,9 +131,11 @@
   <div id="start" class="overlay">
     <div class="card">
       <h1>飞钓 · Fly Fishing</h1>
+      <div class="lang"><button data-lang="zh">中文</button><button data-lang="en">English</button></div>
       <div class="venues"></div>
       <p class="venue-desc"></p>
       <button id="start-btn">点击开始</button>
+      <button id="tutorial-btn" class="ghost">新手向导</button>
       <p class="small d-only">F 辅助抛投 · 按住左键用鼠标自己抛 · H 全部操作 · Esc 释放鼠标</p>
       <p class="small t-only">右边拖动看方向 · 左边拖动涉水 · 点抛投出线 · 咬口点扬竿</p>
       <p class="small t-only" id="fs-hint">点开始后进入全屏</p>
