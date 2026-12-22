@@ -2,11 +2,19 @@
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <!-- installed / added to the home screen: full screen in landscape (Android: fullscreen; iPhone: standalone, no Safari bars) -->
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="飞钓" />
+  <meta name="theme-color" content="#0b1110" />
   <title>飞钓 · Fly Fishing — 抛投</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Cpath d=%27M3 22 Q16 2 29 12%27 stroke=%27%23e8d45a%27 stroke-width=%273%27 fill=%27none%27/%3E%3Ccircle cx=%2729%27 cy=%2712%27 r=%273%27 fill=%27%23fff%27/%3E%3C/svg%3E" />
-  <script type="module" crossorigin src="./assets/index-DHKPA-vv.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-BaTnQD0O.css">
+  <script type="module" crossorigin src="./assets/index-CdHApe-P.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-Cc2ALJXL.css">
 </head>
 <body>
   <div id="app"></div>
@@ -48,10 +56,33 @@
 
     <div id="pip"></div>
     <div id="gear" class="hidden"></div>
+    <div id="flybox" class="hidden"></div>
     <div id="toasts"></div>
     <div id="bite"></div>
     <div id="catch" class="hidden"></div>
     <div id="hint">按 <b>H</b> 显示操作说明</div>
+  </div>
+
+  <!-- phone / tablet: on-screen buttons (drag anywhere else to look and aim) -->
+  <div id="touch">
+    <div class="topbar">
+      <button data-key="KeyC">视角</button>
+      <button data-key="Map">地图</button>
+      <button data-key="KeyI">饵盒</button>
+      <button data-key="KeyK">装备</button>
+      <button data-key="Menu">暂停</button>
+    </div>
+    <button class="tb mend up" data-key="KeyR">上游修线</button>
+    <button class="tb mend down" data-key="KeyT">下游修线</button>
+    <button class="tb reel" data-key="KeyE" data-hold>收线</button>
+    <button class="tb shoot" data-key="Space" data-hold>放线</button>
+    <button class="tb strike" data-key="KeyX">扬竿</button>
+    <button class="tb cast" data-key="KeyF" data-hold>抛投</button>
+    <!-- while fighting a fish these take the places of the casting buttons -->
+    <button class="tb hand" data-key="ShiftLeft" data-hold>手收线</button>
+    <button class="tb bow" data-key="KeyZ" data-hold>压竿</button>
+    <button class="tb landnet" data-key="KeyN">抄鱼</button>
+    <div class="drag"><button data-key="Minus" data-repeat>−</button><span>卸力</span><button data-key="Equal" data-repeat>＋</button></div>
   </div>
 
   <div id="help" class="overlay hidden">
@@ -67,11 +98,14 @@
           <p><b>空格（按住）</b> 松开手中余线 → 放线（shoot）</p>
           <p><b>Shift（按住）</b> 拉线（haul，快速收线增加线速）</p>
           <p><b>滚轮</b> 抬 / 压竿尖</p>
-          <p><b>K</b> 装备：竿长、竿号、竿调、线号、毛钩（抛投会自动适应）</p>
+          <p><b>I</b> 饵盒：换毛钩（干毛钩 / 若虫 / 飘带水蛭），选装不装飘（浮标）</p>
+          <p><b>K</b> 装备：竿长、竿号、竿调、线号（抛投会自动适应）</p>
           <h3>鱼</h3>
           <p><b>X</b> 扬竿刺鱼（看到鱼吃毛钩 / 浮标一动就刺；线太松刺不住）</p>
-          <p><b>E</b> 搏鱼时用轮收线（有卸力保护）· <b>Shift</b> 手拉线（无卸力，鱼冲时会切线）</p>
+          <p>搏鱼两种收线：<b>Shift（按住）</b> 手收线——左手一把一把往下拉，收进的线落在水里成余线，鱼冲时先从右手食指下放余线；<b>E（按住）</b> 摇轮——先把余线收回轮里，收完鱼就“上轮”了，再冲由轮的卸力出线。余线多时鱼一冲，松线可能缠住</p>
           <p><b>Z（按住）</b> 压竿：竿尖压低，鱼不容易跳出水洗腮 · <b>− / =</b> 卸力大小</p>
+          <p><b>N</b> 抄鱼（自动）：鱼带到 6 m 以内后按 N，人会接着你的方式收线（有余线就手收，鱼在轮上就摇轮）到前导线接头靠近竿梢、取下背后的抄网低低放进鱼要过来的路上、竿往后上方带把鱼头牵进网口、整条进网再抬网，然后在水里摘钩放流。鱼还有劲时它会见网再冲，这时网会收回，再遛一会儿（等它侧翻）再抄。抄的过程中再按 N 取消</p>
+          <p>遛鱼时竿低、往侧面拉（<b>Z</b> 压竿 + 转向）是侧压：鱼头被转过来，鱼累得快</p>
         </div>
         <div>
           <h3>漂流与线控</h3>
@@ -95,11 +129,23 @@
   <div id="start" class="overlay">
     <div class="card">
       <h1>飞钓 · Fly Fishing</h1>
-      <p class="sub">第一视角 · 站在河里 · 真实物理抛投</p>
-      <p>你站在一条砾石河的浅滩上。上游是急流（riffle），面前是流道（run），下游是深潭（pool）。</p>
-      <p>按 <b>F</b> 先看一次辅助抛投，再按住 <b>左键</b> 用鼠标自己抛。</p>
+      <p class="sub">第一视角 · 真实物理抛投 · 选一个地方</p>
+      <div class="venues"></div>
+      <p class="venue-desc"></p>
+      <p class="d-only">按 <b>F</b> 先看一次辅助抛投，再按住 <b>左键</b> 用鼠标自己抛。</p>
+      <p class="t-only">右边拖动画面看方向，把准星对准水面；左边按住拖动是涉水（出现一个摇杆，推得越远走得越快）。点 <b>抛投</b> 抛一次；按住 <b>抛投</b> 连续假抛，松手出线。鱼一咬口就点 <b>扬竿</b>，上鱼后按住 <b>手收线</b> 或 <b>摇轮</b> 把鱼带回来。</p>
+      <p class="t-only">毛钩漂在水上时会出现 <b>修线</b> 按钮，出现拖拽就往上游修一下。顶部的 <b>地图</b> 能看河床深浅和水流。</p>
       <button id="start-btn">点击开始</button>
-      <p class="small">按 H 查看全部操作 · Esc 释放鼠标</p>
+      <p class="small d-only">按 H 查看全部操作 · Esc 释放鼠标</p>
+      <p class="small t-only" id="fs-hint">点开始后进入全屏</p>
+    </div>
+  </div>
+
+  <div id="rotate" class="overlay">
+    <div class="card">
+      <div class="phone"></div>
+      <p>把手机横过来玩，视野更宽，能看清整条线</p>
+      <button id="rotate-ok">竖屏继续</button>
     </div>
   </div>
 
