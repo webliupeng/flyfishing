@@ -14,8 +14,8 @@
   <title>飞钓模拟器 · Fly Fishing Simulator</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Cpath d=%27M3 22 Q16 2 29 12%27 stroke=%27%23e8d45a%27 stroke-width=%273%27 fill=%27none%27/%3E%3Ccircle cx=%2729%27 cy=%2712%27 r=%273%27 fill=%27%23fff%27/%3E%3C/svg%3E" />
   <script data-goatcounter="https://flyfishing.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
-  <script type="module" crossorigin src="./assets/index-BCz1IKNB.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-DqphjexG.css">
+  <script type="module" crossorigin src="./assets/index-BTrhI1Ez.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-EPBfLvzL.css">
 </head>
 <body>
   <div id="app"></div>
@@ -24,11 +24,28 @@
     <div id="crosshair"><div class="ring"></div></div>
     <div id="aim"></div>
 
-    <div id="panel-left" class="panel">
-      <div class="title">飞钓模拟器 <span>v0.3</span></div>
-      <div id="rig"></div>
-      <div id="lineinfo"></div>
-      <div id="env"></div>
+    <div id="panel-left" class="hb">
+      <button id="hb-fly" class="hb-fly" type="button" aria-expanded="false">
+        <span class="hb-ring" id="hb-ring"></span>
+        <span class="hb-slot"><img id="hb-img" alt="" /></span>
+        <span class="hb-n" id="hb-n">×0</span>
+      </button>
+      <div class="hb-stats">
+        <div class="hb-row1" id="hb-row1">
+          <span class="hb-c" id="hb-outc"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="12" r="7.5"/><circle cx="11" cy="12" r="2.2"/><path d="M18.5 12H22"/></svg><b id="hb-out">0.0</b><i>m</i></span>
+          <span class="hb-sep"></span>
+          <span class="hb-c" id="hb-slackc"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 14c2.5-6 5.5-6 6 0s3.5 6 6 0 3.5-6 6 0"/></svg><b id="hb-slack">0.0</b><i>m</i></span>
+          <span class="hb-shoot" id="hb-shoot">射线</span>
+          <kbd class="hb-tab d-only">O</kbd>
+        </div>
+        <div class="hb-row2">
+          <span class="hb-c hb-ind" id="hb-ind"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="6" class="f"/><path d="M12 15v8"/></svg><span id="hb-indv"></span></span>
+          <span class="hb-c" id="hb-fishc"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12C5.5 6.5 12.5 5.5 17 10.5L21.5 7v10L17 13.5C12.5 18.5 5.5 17.5 2.5 12Z"/></svg><span id="hb-fish">0</span></span>
+          <span class="hb-c" id="hb-bestc"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4h8v5a4 4 0 0 1-8 0Z"/><path d="M8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M8.5 20h7"/></svg><span id="hb-best"></span></span>
+          <span class="hb-c hb-wind" id="hb-windc"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h10a3 3 0 1 0-3-3M3 12h15a3 3 0 1 1-3 3M3 16h7"/></svg><span id="hb-wind">0</span><i>m/s</i></span>
+        </div>
+      </div>
+      <div class="hb-detail" id="hb-detail"></div>
     </div>
 
     <div id="panel-drift" class="panel">
@@ -102,6 +119,7 @@
           <p><b>滚轮</b> 抬 / 压竿尖</p>
           <p><b>I</b> 饵盒：换毛钩（干毛钩 / 若虫 / 飘带水蛭），选装不装飘（浮标）</p>
           <p><b>K</b> 装备：竿长、竿号、竿调、线号（抛投会自动适应）</p>
+          <p><b>O（按住）</b> 看左上角的装备详情：毛钩、线组、线组强度、水深（头像外圈 = 线组耐久，变黄变红说明子线磨损了）</p>
           <h3>鱼</h3>
           <p><b>X</b> 扬竿刺鱼（看到鱼吃毛钩 / 浮标一动就刺；线太松刺不住）</p>
           <p>搏鱼两种收线：<b>Shift（按住）</b> 手收线——左手一把一把往下拉，收进的线落在水里成余线，鱼冲时先从右手食指下放余线；<b>E（按住）</b> 摇轮——先把余线收回轮里，收完鱼就“上轮”了，再冲由轮的卸力出线。余线多时鱼一冲，松线可能缠住</p>
@@ -141,13 +159,6 @@
     </div>
   </div>
 
-  <div id="rotate" class="overlay">
-    <div class="card">
-      <div class="phone"></div>
-      <p>把手机横过来玩，视野更宽，能看清整条线</p>
-      <button id="rotate-ok">竖屏继续</button>
-    </div>
-  </div>
 
 </body>
 </html>
