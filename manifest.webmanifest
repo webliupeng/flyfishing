@@ -1,17 +1,33 @@
 {
-  "name": "飞钓 · Fly Fishing",
-  "short_name": "飞钓",
-  "description": "网页 3D 飞钓：抛投、漂流、咬口、搏鱼、抄鱼",
+  "name": "飞钓模拟器 · Fly Fishing Simulator",
+  "short_name": "飞钓模拟器",
+  "description": "网页 3D 飞钓模拟：抛投、射线、修线、咬口、搏鱼、抄鱼 · A 3D fly fishing simulator in the browser",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "display_override": ["fullscreen", "standalone"],
+  "display_override": [
+    "fullscreen",
+    "standalone"
+  ],
   "orientation": "landscape",
   "background_color": "#0b1110",
   "theme_color": "#0b1110",
   "icons": [
-    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
-    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
-    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
   ]
 }
