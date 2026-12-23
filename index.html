@@ -14,8 +14,8 @@
   <title>飞钓模拟器 · Fly Fishing Simulator</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Cpath d=%27M3 22 Q16 2 29 12%27 stroke=%27%23e8d45a%27 stroke-width=%273%27 fill=%27none%27/%3E%3Ccircle cx=%2729%27 cy=%2712%27 r=%273%27 fill=%27%23fff%27/%3E%3C/svg%3E" />
   <script data-goatcounter="https://flyfishing.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
-  <script type="module" crossorigin src="./assets/index-BLnQss81.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-EPBfLvzL.css">
+  <script type="module" crossorigin src="./assets/index-Du3ny6Fx.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-CgYiOqda.css">
 </head>
 <body>
   <div id="app"></div>
@@ -46,6 +46,7 @@
         </div>
       </div>
       <div class="hb-detail" id="hb-detail"></div>
+      <div class="hatchchip" id="hatch"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7v13M8 10c-3-1-4-4-4-6M16 10c3-1 4-4 4-6M7 14H3M17 14h4"/><ellipse cx="12" cy="14" rx="4" ry="6"/></svg><span id="hatch-t"></span><b id="hatch-m"></b><i class="hc-bar"><i id="hatch-bar"></i></i></div>
     </div>
 
     <div id="panel-drift" class="panel">
@@ -119,6 +120,7 @@
           <p><b>滚轮</b> 抬 / 压竿尖</p>
           <p><b>I</b> 饵盒：换毛钩（干毛钩 / 若虫 / 飘带水蛭），选装不装飘（浮标）</p>
           <p><b>K</b> 装备：竿长、竿号、竿调、线号（抛投会自动适应）</p>
+          <p><b>J</b> 图鉴：钓到过的鱼种和记录、成就</p>
           <p><b>O（按住）</b> 看左上角的装备详情：毛钩、线组、线组强度、水深（头像外圈 = 线组耐久，变黄变红说明子线磨损了）</p>
           <h3>鱼</h3>
           <p><b>X</b> 扬竿刺鱼（看到鱼吃毛钩 / 浮标一动就刺；线太松刺不住）</p>
@@ -146,13 +148,15 @@
     </div>
   </div>
 
+  <div id="dex" class="hidden"></div>
+
   <div id="start" class="overlay">
     <div class="card">
       <h1>飞钓模拟器</h1>
       <div class="lang"><button data-lang="zh">中文</button><button data-lang="en">English</button></div>
       <div class="venues"></div>
       <p class="venue-desc"></p>
-      <button id="start-btn">点击开始</button>
+      <div class="start-row"><button id="start-btn">点击开始</button><button id="dex-btn" class="ghost">图鉴</button></div>
       <p class="small d-only">F 辅助抛投 · 按住左键用鼠标自己抛 · H 全部操作 · Esc 释放鼠标</p>
       <p class="small t-only">右边拖动看方向 · 左边拖动涉水 · 点抛投出线 · 咬口点扬竿</p>
       <p class="small t-only" id="fs-hint">点开始后进入全屏</p>
