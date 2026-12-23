@@ -13,8 +13,8 @@
   <meta name="theme-color" content="#0b1110" />
   <title>飞钓模拟器 · Fly Fishing Simulator</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Cpath d=%27M3 22 Q16 2 29 12%27 stroke=%27%23e8d45a%27 stroke-width=%273%27 fill=%27none%27/%3E%3Ccircle cx=%2729%27 cy=%2712%27 r=%273%27 fill=%27%23fff%27/%3E%3C/svg%3E" />
-  <script type="module" crossorigin src="./assets/index-Bnu9jBV1.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-xdDWZFWW.css">
+  <script type="module" crossorigin src="./assets/index-DeqTjSY3.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-BNwb4f9m.css">
 </head>
 <body>
   <div id="app"></div>
@@ -104,7 +104,8 @@
     <button class="tb hand" data-key="ShiftLeft" data-hold>手收线</button>
     <button class="tb bow" data-key="KeyZ" data-hold>压竿</button>
     <button class="tb landnet" data-key="KeyN">抄鱼</button>
-    <div class="drag"><button data-key="Minus" data-repeat>−</button><span>卸力</span><button data-key="Equal" data-repeat>＋</button></div>
+    <!-- the drag: a knob (touch.js) — drag it left / right, or tap its − / ＋ side; the reel shows the setting as an arc -->
+    <div class="dragctl"><button class="knob" aria-label="卸力：左右拨，或点 − / ＋"><i class="k-m">−</i><span class="k-body"></span><i class="k-p">＋</i></button><span class="dragval">卸力</span></div>
   </div>
 
   <div id="help" class="overlay hidden">
