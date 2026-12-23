@@ -13,8 +13,8 @@
   <meta name="theme-color" content="#0b1110" />
   <title>飞钓模拟器 · Fly Fishing Simulator</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Cpath d=%27M3 22 Q16 2 29 12%27 stroke=%27%23e8d45a%27 stroke-width=%273%27 fill=%27none%27/%3E%3Ccircle cx=%2729%27 cy=%2712%27 r=%273%27 fill=%27%23fff%27/%3E%3C/svg%3E" />
-  <script type="module" crossorigin src="./assets/index-BoR5rxg-.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-D5DFElCP.css">
+  <script type="module" crossorigin src="./assets/index-CMNW8Ntn.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-xdDWZFWW.css">
 </head>
 <body>
   <div id="app"></div>
@@ -79,12 +79,13 @@
     <div id="guide" class="hidden"></div>
     <div id="bite"></div>
     <div id="keycue" class="hidden"><kbd></kbd><span></span></div>
-    <div id="catch" class="hidden"></div>
+    <div id="fishpin" class="hidden"><i></i><span></span></div>
     <div id="hint">按 <b>H</b> 显示操作说明</div>
   </div>
 
   <!-- phone / tablet: on-screen buttons (drag anywhere else to look and aim) -->
   <div id="coachmarks"></div>
+  <div id="catchcard" class="hidden"></div>
   <div id="touch">
     <div class="topbar">
       <button data-key="KeyC">视角</button>
@@ -155,8 +156,10 @@
     <div class="card">
       <h1>飞钓模拟器</h1>
       <div class="lang"><button data-lang="zh">中文</button><button data-lang="en">English</button></div>
+      <p class="today hidden"></p>
       <div class="venues"></div>
       <p class="venue-desc"></p>
+      <p class="session hidden"></p>
       <div class="start-row"><button id="start-btn">点击开始</button><button id="dex-btn" class="ghost">图鉴</button></div>
       <p class="small d-only">F 辅助抛投 · 按住左键用鼠标自己抛 · H 全部操作 · Esc 释放鼠标</p>
       <p class="small t-only">右边拖动看方向 · 左边拖动涉水 · 点抛投出线 · 咬口点扬竿</p>
