@@ -13,8 +13,8 @@
   <meta name="theme-color" content="#0b1110" />
   <title>飞钓模拟器 · Fly Fishing Simulator</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Cpath d=%27M3 22 Q16 2 29 12%27 stroke=%27%23e8d45a%27 stroke-width=%273%27 fill=%27none%27/%3E%3Ccircle cx=%2729%27 cy=%2712%27 r=%273%27 fill=%27%23fff%27/%3E%3C/svg%3E" />
-  <script type="module" crossorigin src="./assets/index-DeqTjSY3.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-BNwb4f9m.css">
+  <script type="module" crossorigin src="./assets/index-vyxIDvmq.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-DS88-i2J.css">
 </head>
 <body>
   <div id="app"></div>
@@ -34,7 +34,6 @@
           <span class="hb-c" id="hb-outc"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="12" r="7.5"/><circle cx="11" cy="12" r="2.2"/><path d="M18.5 12H22"/></svg><b id="hb-out">0.0</b><i>m</i></span>
           <span class="hb-sep"></span>
           <span class="hb-c" id="hb-slackc"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 14c2.5-6 5.5-6 6 0s3.5 6 6 0 3.5-6 6 0"/></svg><b id="hb-slack">0.0</b><i>m</i></span>
-          <span class="hb-shoot" id="hb-shoot">射线</span>
           <kbd class="hb-tab d-only">O</kbd>
         </div>
         <div class="hb-row2">
@@ -45,7 +44,7 @@
         </div>
       </div>
       <div class="hb-detail" id="hb-detail"></div>
-      <div class="hatchchip" id="hatch"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7v13M8 10c-3-1-4-4-4-6M16 10c3-1 4-4 4-6M7 14H3M17 14h4"/><ellipse cx="12" cy="14" rx="4" ry="6"/></svg><span id="hatch-t"></span><b id="hatch-m"></b><i class="hc-bar"><i id="hatch-bar"></i></i></div>
+      <div class="hatchchip" id="hatch"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7v13M8 10c-3-1-4-4-4-6M16 10c3-1 4-4 4-6M7 14H3M17 14h4"/><ellipse cx="12" cy="14" rx="4" ry="6"/></svg><span id="hatch-t"></span><i class="hc-bar"><i id="hatch-bar"></i></i></div>
     </div>
 
     <div id="panel-drift" class="panel">
@@ -91,6 +90,7 @@
       <button data-key="KeyC">视角</button>
       <button data-key="Map">地图</button>
       <button data-key="KeyI">饵盒</button>
+      <button data-key="KeyL">线组</button>
       <button data-key="KeyK">装备</button>
       <button data-key="Menu">暂停</button>
     </div>
@@ -118,7 +118,7 @@
           <p><b>F</b> 辅助抛投到准星位置（真实物理，只是手的动作由程序完成；约 8–18 m 最稳）。左手先从轮上拉出够用的线放在脚边，最后一竿松手，线从导环里射出去</p>
           <p><b>按住 F</b> 连续前后假抛（线在空中展开、不落水，可用鼠标改方向）；<b>松开 F</b> 下一次前抛出线落水</p>
           <p><b>G</b> 滚抛（Roll cast）</p>
-          <p><b>空格（按住）</b> 松开手中余线 → 射线（shoot）：前抛停顿后松开，线从脚边被拉出去</p>
+          <p><b>空格（按住）</b> 松开手中余线放出去（shoot）：前抛停顿后松开，线从脚边被拉出去</p>
           <p><b>Shift（按住）</b> 拉线（haul，快速收线增加线速）</p>
           <p><b>滚轮</b> 抬 / 压竿尖</p>
           <p><b>I</b> 饵盒：换毛钩（干毛钩 / 若虫 / 飘带水蛭），选装不装飘（浮标）</p>
@@ -161,13 +161,15 @@
       <div class="venues"></div>
       <p class="venue-desc"></p>
       <p class="session hidden"></p>
-      <div class="start-row"><button id="start-btn">点击开始</button><button id="dex-btn" class="ghost">图鉴</button></div>
+      <div class="start-row"><button id="start-btn">点击开始</button><button id="dex-btn" class="ghost">图鉴</button><button id="set-btn" class="ghost">设置</button></div>
       <p class="small d-only">F 辅助抛投 · 按住左键用鼠标自己抛 · H 全部操作 · Esc 释放鼠标</p>
       <p class="small t-only">右边拖动看方向 · 左边拖动涉水 · 点抛投出线 · 咬口点扬竿</p>
       <p class="small t-only" id="fs-hint">点开始后进入全屏</p>
     </div>
   </div>
 
+
+  <div id="settings" class="overlay hidden"></div>
 
 </body>
 </html>
