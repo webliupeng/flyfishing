@@ -13,8 +13,8 @@
   <meta name="theme-color" content="#0b1110" />
   <title>飞钓模拟器 · Fly Fishing Simulator</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Cpath d=%27M3 22 Q16 2 29 12%27 stroke=%27%23e8d45a%27 stroke-width=%273%27 fill=%27none%27/%3E%3Ccircle cx=%2729%27 cy=%2712%27 r=%273%27 fill=%27%23fff%27/%3E%3C/svg%3E" />
-  <script type="module" crossorigin src="./assets/index-vyxIDvmq.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-DS88-i2J.css">
+  <script type="module" crossorigin src="./assets/index-ChIpLXln.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-DMcuJPL5.css">
 </head>
 <body>
   <div id="app"></div>
@@ -92,6 +92,8 @@
       <button data-key="KeyI">饵盒</button>
       <button data-key="KeyL">线组</button>
       <button data-key="KeyK">装备</button>
+      <button data-key="Ach">成就</button>
+      <button data-key="Board">排行</button>
       <button data-key="Menu">暂停</button>
     </div>
     <button class="tb mend up" data-key="KeyR">上游修线</button>
@@ -101,7 +103,7 @@
     <button class="tb strike" data-key="KeyX">扬竿</button>
     <button class="tb cast" data-key="KeyF" data-hold>抛投</button>
     <!-- while fighting a fish these take the places of the casting buttons -->
-    <button class="tb hand" data-key="ShiftLeft" data-hold>手收线</button>
+    <button class="tb hand" data-key="ShiftLeft" data-hold>拉线</button>
     <button class="tb bow" data-key="KeyZ" data-hold>压竿</button>
     <button class="tb landnet" data-key="KeyN">抄鱼</button>
     <!-- the drag: a knob (touch.js) — drag it left / right, or tap its − / ＋ side; the reel shows the setting as an arc -->
@@ -127,9 +129,9 @@
           <p><b>O（按住）</b> 看左上角的装备详情：毛钩、线组、线组强度、水深（头像外圈 = 线组耐久，变黄变红说明子线磨损了）</p>
           <h3>鱼</h3>
           <p><b>X</b> 扬竿刺鱼（看到鱼吃毛钩 / 浮标一动就刺；线太松刺不住）</p>
-          <p>搏鱼两种收线：<b>Shift（按住）</b> 手收线——左手一把一把往下拉，收进的线落在水里成余线，鱼冲时先从右手食指下放余线；<b>E（按住）</b> 摇轮——先把余线收回轮里，收完鱼就“上轮”了，再冲由轮的卸力出线。余线多时鱼一冲，松线可能缠住</p>
+          <p>搏鱼两种收线：<b>Shift（按住）</b> 拉线——左手一把一把往下拉，收进的线落在水里成余线，鱼冲时先从右手食指下放余线；<b>E（按住）</b> 摇轮——先把余线收回轮里，收完鱼就“上轮”了，再冲由轮的卸力出线。余线多时鱼一冲，松线可能缠住</p>
           <p><b>Z（按住）</b> 压竿：竿尖压低，鱼不容易跳出水洗腮 · <b>− / =</b> 卸力大小</p>
-          <p><b>N</b> 抄鱼（自动）：鱼带到 6 m 以内后按 N，人会接着你的方式收线（有余线就手收，鱼在轮上就摇轮）到前导线接头靠近竿梢、取下背后的抄网低低放进鱼要过来的路上、竿往后上方带把鱼头牵进网口、整条进网再抬网，然后在水里摘钩放流。鱼还有劲时它会见网再冲，这时网会收回，再遛一会儿（等它侧翻）再抄。抄的过程中再按 N 取消</p>
+          <p><b>N</b> 抄鱼（自动）：鱼带到 6 m 以内后按 N，人会接着你的方式收线（有余线就拉线，鱼在轮上就摇轮）到前导线接头靠近竿梢、取下背后的抄网低低放进鱼要过来的路上、竿往后上方带把鱼头牵进网口、整条进网再抬网，然后在水里摘钩放流。鱼还有劲时它会见网再冲，这时网会收回，再遛一会儿（等它侧翻）再抄。抄的过程中再按 N 取消</p>
           <p>遛鱼时竿低、往侧面拉（<b>Z</b> 压竿 + 转向）是侧压：鱼头被转过来，鱼累得快</p>
         </div>
         <div>
@@ -156,7 +158,6 @@
   <div id="start" class="overlay">
     <div class="card">
       <h1>飞钓模拟器</h1>
-      <div class="lang"><button data-lang="zh">中文</button><button data-lang="en">English</button></div>
       <p class="today hidden"></p>
       <div class="venues"></div>
       <p class="venue-desc"></p>
