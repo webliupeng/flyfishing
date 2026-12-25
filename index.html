@@ -13,8 +13,20 @@
   <meta name="theme-color" content="#0b1110" />
   <title>飞钓模拟器 · Fly Fishing Simulator</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Cpath d=%27M3 22 Q16 2 29 12%27 stroke=%27%23e8d45a%27 stroke-width=%273%27 fill=%27none%27/%3E%3Ccircle cx=%2729%27 cy=%2712%27 r=%273%27 fill=%27%23fff%27/%3E%3C/svg%3E" />
-  <script type="module" crossorigin src="./assets/index-ChIpLXln.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-DMcuJPL5.css">
+  <script type="module" crossorigin src="./assets/index-MtZnKQ6B.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-vlww7E4O.css">
+  <script>(function(){var d=document.documentElement;if((function pickLang(key, first) {
+	try {
+		const q = new URLSearchParams(globalThis.location?.search || "").get("lang");
+		if (q === "zh" || q === "en") return q;
+		const s = globalThis.localStorage?.getItem(key);
+		if (s === "zh" || s === "en") return s;
+	} catch {}
+	if (first === "zh" || first === "en") return first;
+	const nav = globalThis.navigator;
+	if (!globalThis.document) return "zh";
+	return /^zh/i.test(nav?.language || "") || (nav?.languages || []).some((l) => /^zh/i.test(l)) ? "zh" : "en";
+})("flyfishing.lang","")==='en'){d.lang='en';d.style.visibility='hidden'}})()</script>
 </head>
 <body>
   <div id="app"></div>
@@ -79,6 +91,7 @@
     <div id="bite"></div>
     <div id="keycue" class="hidden"><kbd></kbd><span></span></div>
     <div id="fishpin" class="hidden"><i></i><span></span></div>
+    <div id="fishspot" class="hidden"><b></b><i></i></div>
     <div id="hint">按 <b>H</b> 显示操作说明</div>
   </div>
 
@@ -120,7 +133,7 @@
           <p><b>F</b> 辅助抛投到准星位置（真实物理，只是手的动作由程序完成；约 8–18 m 最稳）。左手先从轮上拉出够用的线放在脚边，最后一竿松手，线从导环里射出去</p>
           <p><b>按住 F</b> 连续前后假抛（线在空中展开、不落水，可用鼠标改方向）；<b>松开 F</b> 下一次前抛出线落水</p>
           <p><b>G</b> 滚抛（Roll cast）</p>
-          <p><b>空格（按住）</b> 松开手中余线放出去（shoot）：前抛停顿后松开，线从脚边被拉出去</p>
+          <p><b>空格（按住）</b> 放线：漂流时左手从轮上把线拽出来、顺着竿尖放出去；自己抛投时，前抛停顿后按住，线从脚边射出去（shoot）</p>
           <p><b>Shift（按住）</b> 拉线（haul，快速收线增加线速）</p>
           <p><b>滚轮</b> 抬 / 压竿尖</p>
           <p><b>I</b> 饵盒：换毛钩（干毛钩 / 若虫 / 飘带水蛭），选装不装飘（浮标）</p>
@@ -171,6 +184,13 @@
 
 
   <div id="settings" class="overlay hidden"></div>
+  <div id="gift" class="overlay hidden"></div>
 
+  <script>(function(){var d=document.documentElement;if(d.lang!=='en')return;try{(function fillText(table) {
+	for (const [s, html] of table) {
+		const el = document.querySelector(s);
+		if (el) el.innerHTML = html;
+	}
+})([["#start h1","Fly Fishing Simulator"],["#start-btn","Start"],["#dex-btn","Log book"],["#set-btn","Settings"],["#start .d-only","F assisted cast · hold the left button to cast with the mouse · H all controls · Esc frees the mouse"],["#start .t-only","Drag on the right to look · drag on the left to wade · tap Cast · tap Strike on a take"],["#fs-hint",""],["#drift-label","Drift"],["#panel-rod .label","Rod load"],["#maps .mapbox .label","Riverbed &amp; current"],["#profile-label","Underwater profile"],["#hint","Press \u003cb>H\u003c/b> for the controls"]])}finally{d.style.visibility=''}})()</script>
 </body>
 </html>
