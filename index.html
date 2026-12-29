@@ -13,8 +13,8 @@
   <meta name="theme-color" content="#0b1110" />
   <title>飞钓模拟器 · Fly Fishing Simulator</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Cpath d=%27M3 22 Q16 2 29 12%27 stroke=%27%23e8d45a%27 stroke-width=%273%27 fill=%27none%27/%3E%3Ccircle cx=%2729%27 cy=%2712%27 r=%273%27 fill=%27%23fff%27/%3E%3C/svg%3E" />
-  <script type="module" crossorigin src="./assets/index-C4tRbjWT.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-vlww7E4O.css">
+  <script type="module" crossorigin src="./assets/index-CjRWF_NI.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-CO-2DFRP.css">
   <script>(function(){var d=document.documentElement;if((function pickLang(key, first) {
 	try {
 		const q = new URLSearchParams(globalThis.location?.search || "").get("lang");
@@ -84,14 +84,15 @@
     </div>
 
     <div id="pip"></div>
-    <div id="gear" class="hidden"></div>
-    <div id="flybox" class="hidden"></div>
+    <div id="gear" class="win hidden"></div>
+    <div id="flybox" class="win hidden"></div>
     <div id="toasts"></div>
     <div id="guide" class="hidden"></div>
     <div id="bite"></div>
     <div id="keycue" class="hidden"><kbd></kbd><span></span></div>
     <div id="fishpin" class="hidden"><i></i><span></span></div>
     <div id="fishspot" class="hidden"><b></b><i></i></div>
+    <div id="fishbar" class="hidden"><b>体力</b><span><i></i></span></div>
     <div id="hint">按 <b>H</b> 显示操作说明</div>
   </div>
 
@@ -124,21 +125,24 @@
   </div>
 
   <div id="help" class="overlay hidden">
-    <div class="card">
+    <div class="card win">
       <h2>操作说明</h2>
+      <div class="win-body help-body">
       <div class="cols">
         <div>
           <h3>抛投</h3>
           <p><b>按住左键 + 鼠标上下</b> 手动控竿：往后拉 = 后抛，往前推 = 前抛。加速到干脆的停顿，等线在身后展开再前抛。</p>
-          <p><b>F</b> 辅助抛投到准星位置（真实物理，只是手的动作由程序完成；约 8–18 m 最稳）。左手先从轮上拉出够用的线放在脚边，最后一竿松手，线从导环里射出去</p>
+          <p><b>F</b> 辅助抛投到准星位置（真实物理，只是手的动作由程序完成；稳抛多远看竿子和你的经验等级，装备面板 K 里有；瞄得更远，准星下的字变黄，不一定抛得到）。左手先从轮上拉出够用的线放在脚边，最后一竿松手，线从导环里射出去</p>
           <p><b>按住 F</b> 连续前后假抛（线在空中展开、不落水，可用鼠标改方向）；<b>松开 F</b> 下一次前抛出线落水</p>
           <p><b>G</b> 滚抛（Roll cast）</p>
+          <p data-if="spey"><b>双手竿（K 里换：11 尺 6 要 6 级，13 尺要 8 级）</b> 按 <b>F</b> 就是 Spey 抛：没有后抛，线在水面上落个锚点，身后甩出 D 形线环再送出去</p>
           <p><b>空格（按住）</b> 放线：漂流时左手从轮上把线拽出来、顺着竿尖放出去；自己抛投时，前抛停顿后按住，线从脚边射出去（shoot）</p>
-          <p><b>Shift（按住）</b> 拉线（haul，快速收线增加线速）</p>
+          <p><b>Shift（按住）</b> 双拉（double haul）：自己挥竿时按住，左手跟着竿的发力拉线、竿停就停、线环展开时把线送回去，线速更快、抛得更远；不挥竿时是一把一把快速收线</p>
           <p><b>滚轮</b> 抬 / 压竿尖</p>
           <p><b>I</b> 饵盒：换毛钩（干毛钩 / 若虫 / 飘带水蛭），选装不装飘（浮标）</p>
           <p><b>K</b> 装备：竿长、竿号、竿调、线号（抛投会自动适应）</p>
           <p><b>J</b> 图鉴：钓到过的鱼种和记录、成就</p>
+          <p data-if="tying"><b>U</b> 绑钩台：用材料自己绑毛钩（水边闪光的地方能捡材料，走过去就捡起来了）</p>
           <p><b>O（按住）</b> 看左上角的装备详情：毛钩、线组、线组强度、水深（头像外圈 = 线组耐久，变黄变红说明子线磨损了）</p>
           <h3>鱼</h3>
           <p><b>X</b> 扬竿刺鱼（看到鱼吃毛钩 / 浮标一动就刺；线太松刺不住）</p>
@@ -158,33 +162,38 @@
           <h3>其他</h3>
           <p><b>C</b> 第一 / 第三人称视角（第三人称能看到人物和线环）</p>
           <p><b>鼠标</b> 环顾 · <b>右键</b> 望远 · <b>WASD</b> 涉水移动</p>
-          <p><b>V</b> 河床读水图层（等深线 + 流速）· <b>B</b> 风力 · <b>P</b> 暂停 · <b>H</b> 帮助</p>
+          <p><b>V</b> 河床读水图层（等深线 + 流速）· <b>M</b> 河床地图和拖拽图 · <b>B</b> 风力 · <b>P</b> 暂停 · <b>H</b> 帮助</p>
         </div>
       </div>
       <p class="tip">读水：注意深浅交界的 <i>接缝（seam）</i>、石头后面的 <i>缓流口袋</i> 和水面泡沫线——泡沫怎么漂，干毛钩就该怎么漂。出现拖拽（Drag）时试试上游修线。</p>
+      </div>
       <button id="help-close">继续</button>
     </div>
   </div>
 
-  <div id="dex" class="hidden"></div>
+  <div id="dex" class="win hidden"></div>
 
   <div id="start" class="overlay">
-    <div class="card">
-      <h1>飞钓模拟器</h1>
+    <div class="card win">
+      <div class="win-head"><h1>飞钓模拟器</h1></div>
+      <div class="win-body">
       <p class="today hidden"></p>
       <div class="venues"></div>
       <p class="venue-desc"></p>
       <p class="session hidden"></p>
-      <div class="start-row"><button id="start-btn">点击开始</button><button id="dex-btn" class="ghost">图鉴</button><button id="set-btn" class="ghost">设置</button></div>
+      </div>
+      <div class="win-foot"><div class="start-row"><button id="start-btn">点击开始</button><button id="dex-btn" class="ghost">图鉴</button><button id="set-btn" class="ghost">设置</button></div>
       <p class="small d-only">F 辅助抛投 · 按住左键用鼠标自己抛 · H 全部操作 · Esc 释放鼠标</p>
       <p class="small t-only">右边拖动看方向 · 左边拖动涉水 · 点抛投出线 · 咬口点扬竿</p>
-      <p class="small t-only" id="fs-hint">点开始后进入全屏</p>
+      <p class="small t-only" id="fs-hint">点开始后进入全屏</p></div>
     </div>
   </div>
 
 
   <div id="settings" class="overlay hidden"></div>
+  <div id="tying" class="hidden"></div>
   <div id="gift" class="overlay hidden"></div>
+  <div id="news" class="overlay hidden"></div>
 
   <script>(function(){var d=document.documentElement;if(d.lang!=='en')return;try{(function fillText(table) {
 	for (const [s, html] of table) {
