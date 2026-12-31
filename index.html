@@ -13,8 +13,9 @@
   <meta name="theme-color" content="#0b1110" />
   <title>飞钓模拟器 · Fly Fishing Simulator</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Cpath d=%27M3 22 Q16 2 29 12%27 stroke=%27%23e8d45a%27 stroke-width=%273%27 fill=%27none%27/%3E%3Ccircle cx=%2729%27 cy=%2712%27 r=%273%27 fill=%27%23fff%27/%3E%3C/svg%3E" />
-  <script type="module" crossorigin src="./assets/index-CjRWF_NI.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-CO-2DFRP.css">
+  <link rel="preload" href="./assets/title-DoG-u1KP.woff2" as="font" type="font/woff2" crossorigin />
+  <script type="module" crossorigin src="./assets/index-BOALOahf.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-BxUFF7GW.css">
   <script>(function(){var d=document.documentElement;if((function pickLang(key, first) {
 	try {
 		const q = new URLSearchParams(globalThis.location?.search || "").get("lang");
@@ -26,7 +27,7 @@
 	const nav = globalThis.navigator;
 	if (!globalThis.document) return "zh";
 	return /^zh/i.test(nav?.language || "") || (nav?.languages || []).some((l) => /^zh/i.test(l)) ? "zh" : "en";
-})("flyfishing.lang","")==='en'){d.lang='en';d.style.visibility='hidden'}})()</script>
+})("flyfishing.lang","")==='en'){d.lang='en';d.style.visibility='hidden'}if(/[?&]go=1(&|$)/.test(location.search))d.className+=' go'})()</script>
 </head>
 <body>
   <div id="app"></div>
@@ -93,7 +94,7 @@
     <div id="fishpin" class="hidden"><i></i><span></span></div>
     <div id="fishspot" class="hidden"><b></b><i></i></div>
     <div id="fishbar" class="hidden"><b>体力</b><span><i></i></span></div>
-    <div id="hint">按 <b>H</b> 显示操作说明</div>
+    <div id="hint"><b>H</b> 操作</div>
   </div>
 
   <!-- phone / tablet: on-screen buttons (drag anywhere else to look and aim) -->
@@ -116,9 +117,10 @@
     <button class="tb shoot" data-key="Space" data-hold>放线</button>
     <button class="tb strike" data-key="KeyX">扬竿</button>
     <button class="tb cast" data-key="KeyF" data-hold>抛投</button>
+    <button class="tb roll" data-key="KeyG">滚抛</button>
     <!-- while fighting a fish these take the places of the casting buttons -->
     <button class="tb hand" data-key="ShiftLeft" data-hold>拉线</button>
-    <button class="tb bow" data-key="KeyZ" data-hold>压竿</button>
+    <button class="tb bow" data-key="KeyZ">控竿</button>
     <button class="tb landnet" data-key="KeyN">抄鱼</button>
     <!-- the drag: a knob (touch.js) — drag it left / right, or tap its − / ＋ side; the reel shows the setting as an arc -->
     <div class="dragctl"><button class="knob" aria-label="卸力：左右拨，或点 − / ＋"><i class="k-m">−</i><span class="k-body"></span><i class="k-p">＋</i></button><span class="dragval">卸力</span></div>
@@ -126,46 +128,41 @@
 
   <div id="help" class="overlay hidden">
     <div class="card win">
-      <h2>操作说明</h2>
+      <h2>操作</h2>
       <div class="win-body help-body">
       <div class="cols">
         <div>
           <h3>抛投</h3>
-          <p><b>按住左键 + 鼠标上下</b> 手动控竿：往后拉 = 后抛，往前推 = 前抛。加速到干脆的停顿，等线在身后展开再前抛。</p>
-          <p><b>F</b> 辅助抛投到准星位置（真实物理，只是手的动作由程序完成；稳抛多远看竿子和你的经验等级，装备面板 K 里有；瞄得更远，准星下的字变黄，不一定抛得到）。左手先从轮上拉出够用的线放在脚边，最后一竿松手，线从导环里射出去</p>
-          <p><b>按住 F</b> 连续前后假抛（线在空中展开、不落水，可用鼠标改方向）；<b>松开 F</b> 下一次前抛出线落水</p>
-          <p><b>G</b> 滚抛（Roll cast）</p>
-          <p data-if="spey"><b>双手竿（K 里换：11 尺 6 要 6 级，13 尺要 8 级）</b> 按 <b>F</b> 就是 Spey 抛：没有后抛，线在水面上落个锚点，身后甩出 D 形线环再送出去</p>
-          <p><b>空格（按住）</b> 放线：漂流时左手从轮上把线拽出来、顺着竿尖放出去；自己抛投时，前抛停顿后按住，线从脚边射出去（shoot）</p>
-          <p><b>Shift（按住）</b> 双拉（double haul）：自己挥竿时按住，左手跟着竿的发力拉线、竿停就停、线环展开时把线送回去，线速更快、抛得更远；不挥竿时是一把一把快速收线</p>
-          <p><b>滚轮</b> 抬 / 压竿尖</p>
-          <p><b>I</b> 饵盒：换毛钩（干毛钩 / 若虫 / 飘带水蛭），选装不装飘（浮标）</p>
-          <p><b>K</b> 装备：竿长、竿号、竿调、线号（抛投会自动适应）</p>
-          <p><b>J</b> 图鉴：钓到过的鱼种和记录、成就</p>
-          <p data-if="tying"><b>U</b> 绑钩台：用材料自己绑毛钩（水边闪光的地方能捡材料，走过去就捡起来了）</p>
-          <p><b>O（按住）</b> 看左上角的装备详情：毛钩、线组、线组强度、水深（头像外圈 = 线组耐久，变黄变红说明子线磨损了）</p>
-          <h3>鱼</h3>
-          <p><b>X</b> 扬竿刺鱼（看到鱼吃毛钩 / 浮标一动就刺；线太松刺不住）</p>
-          <p>搏鱼两种收线：<b>Shift（按住）</b> 拉线——左手一把一把往下拉，收进的线落在水里成余线，鱼冲时先从右手食指下放余线；<b>E（按住）</b> 摇轮——先把余线收回轮里，收完鱼就“上轮”了，再冲由轮的卸力出线。余线多时鱼一冲，松线可能缠住</p>
-          <p><b>Z（按住）</b> 压竿：竿尖压低，鱼不容易跳出水洗腮 · <b>− / =</b> 卸力大小</p>
-          <p><b>N</b> 抄鱼（自动）：鱼带到 6 m 以内后按 N，人会接着你的方式收线（有余线就拉线，鱼在轮上就摇轮）到前导线接头靠近竿梢、取下背后的抄网低低放进鱼要过来的路上、竿往后上方带把鱼头牵进网口、整条进网再抬网，然后在水里摘钩放流。鱼还有劲时它会见网再冲，这时网会收回，再遛一会儿（等它侧翻）再抄。抄的过程中再按 N 取消</p>
-          <p>遛鱼时竿低、往侧面拉（<b>Z</b> 压竿 + 转向）是侧压：鱼头被转过来，鱼累得快</p>
+          <p><b>F</b> 抛到准星，按住连续假抛</p>
+          <p><b>按住左键</b> 自己挥竿</p>
+          <p><b>Shift</b> 双拉</p>
+          <p><b>空格</b> 放线</p>
+          <p><b>G</b> 滚抛</p>
+          <h3>漂流</h3>
+          <p><b>R / T</b> 往上游 / 下游修线</p>
+          <p><b>E</b> 收线</p>
+          <p><b>Q</b> 拉出线</p>
+          <p><b>Tab</b> 收余线</p>
         </div>
         <div>
-          <h3>漂流与线控</h3>
-          <p><b>R / T</b> 上游修线 / 下游修线（mend）</p>
-          <p><b>E（按住）</b> 收线 strip</p>
-          <p><b>Q（按住）</b> 从轮上拉线到手中</p>
-          <p><b>Tab（按住）</b> 摇轮：先收手里的余线，再收水里的线</p>
-          <p><b>1 / 2</b> 干毛钩 / 浮标若虫</p>
-          <p><b>[ / ]</b> 浮标到若虫的距离 −/+</p>
+          <h3>搏鱼</h3>
+          <p><b>鼠标后拉</b> 或 <b>X</b> 扬竿</p>
+          <p><b>E</b> 摇轮</p>
+          <p><b>Shift</b> 拉线</p>
+          <p><b>← →</b> 侧压</p>
+          <p><b>↑ ↓</b> 抬竿 / 压竿</p>
+          <p><b>− =</b> 卸力</p>
+          <p><b>N</b> 抄鱼</p>
           <h3>其他</h3>
-          <p><b>C</b> 第一 / 第三人称视角（第三人称能看到人物和线环）</p>
-          <p><b>鼠标</b> 环顾 · <b>右键</b> 望远 · <b>WASD</b> 涉水移动</p>
-          <p><b>V</b> 河床读水图层（等深线 + 流速）· <b>M</b> 河床地图和拖拽图 · <b>B</b> 风力 · <b>P</b> 暂停 · <b>H</b> 帮助</p>
+          <p><b>W A S D</b> 走动</p>
+          <p><b>右键</b> 望远 · <b>C</b> 视角</p>
+          <p><b>I</b> 饵盒 · <b>L</b> 线组 · <b>K</b> 装备 · <b>J</b> 图鉴</p>
+          <p><b>1 / 2</b> 干钩 / 若虫 · <b>[ ]</b> 浮标深浅</p>
+          <p><b>M</b> 地图 · <b>V</b> 水深 · <b>B</b> 风 · <b>O</b> 详情</p>
+          <p><b>P</b> 暂停 · <b>H</b> 操作</p>
+          <p data-if="tying"><b>U</b> 绑钩台</p>
         </div>
       </div>
-      <p class="tip">读水：注意深浅交界的 <i>接缝（seam）</i>、石头后面的 <i>缓流口袋</i> 和水面泡沫线——泡沫怎么漂，干毛钩就该怎么漂。出现拖拽（Drag）时试试上游修线。</p>
       </div>
       <button id="help-close">继续</button>
     </div>
@@ -173,22 +170,24 @@
 
   <div id="dex" class="win hidden"></div>
 
-  <div id="start" class="overlay">
+  <!-- the pause card -->
+  <div id="start" class="overlay hidden">
     <div class="card win">
-      <div class="win-head"><h1>飞钓模拟器</h1></div>
-      <div class="win-body">
-      <p class="today hidden"></p>
-      <div class="venues"></div>
-      <p class="venue-desc"></p>
-      <p class="session hidden"></p>
-      </div>
-      <div class="win-foot"><div class="start-row"><button id="start-btn">点击开始</button><button id="dex-btn" class="ghost">图鉴</button><button id="set-btn" class="ghost">设置</button></div>
-      <p class="small d-only">F 辅助抛投 · 按住左键用鼠标自己抛 · H 全部操作 · Esc 释放鼠标</p>
-      <p class="small t-only">右边拖动看方向 · 左边拖动涉水 · 点抛投出线 · 咬口点扬竿</p>
-      <p class="small t-only" id="fs-hint">点开始后进入全屏</p></div>
+      <div class="win-head"><h1>已暂停</h1></div>
+      <div class="win-body"><p class="session hidden"></p></div>
+      <div class="win-foot"><div class="start-row"><button id="start-btn">继续</button><button id="pick-btn" class="ghost">选水域</button><button id="dex-btn" class="ghost">图鉴</button><button id="set-btn" class="ghost">设置</button></div>
+      <p class="small t-only" id="fs-hint"></p></div>
     </div>
   </div>
 
+  <!-- before the water: title, menu, waters, loading (src/front.js). What is here is on screen before any script -->
+  <div id="front" data-at="boot">
+    <picture><source media="(max-aspect-ratio: 2/3)" srcset="front/title-p.webp" /><img class="fr-hero" src="./front/title.webp" srcset="front/title.webp 1920w, front/title-l.webp 3024w" sizes="max(100vw, 178vh)" alt="" decoding="async" /></picture>
+    <img class="fr-water" alt="" />
+    <div class="fr-shade"></div>
+    <h1 class="fr-name">飞钓模拟器</h1>
+    <i class="fr-line fr-start"><b></b><u></u></i>
+  </div>
 
   <div id="settings" class="overlay hidden"></div>
   <div id="tying" class="hidden"></div>
@@ -200,6 +199,6 @@
 		const el = document.querySelector(s);
 		if (el) el.innerHTML = html;
 	}
-})([["#start h1","Fly Fishing Simulator"],["#start-btn","Start"],["#dex-btn","Log book"],["#set-btn","Settings"],["#start .d-only","F assisted cast · hold the left button to cast with the mouse · H all controls · Esc frees the mouse"],["#start .t-only","Drag on the right to look · drag on the left to wade · tap Cast · tap Strike on a take"],["#fs-hint",""],["#drift-label","Drift"],["#panel-rod .label","Rod load"],["#maps .mapbox .label","Riverbed &amp; current"],["#profile-label","Underwater profile"],["#hint","Press \u003cb>H\u003c/b> for the controls"]])}finally{d.style.visibility=''}})()</script>
+})([[".fr-name","Fly Fishing Simulator"],["#start h1","Paused"],["#start-btn","Continue"],["#pick-btn","Waters"],["#dex-btn","Log book"],["#set-btn","Settings"],["#drift-label","Drift"],["#panel-rod .label","Rod load"],["#maps .mapbox .label","Riverbed &amp; current"],["#profile-label","Underwater profile"],["#hint","\u003cb>H\u003c/b> Controls"]])}finally{d.style.visibility=''}})()</script>
 </body>
 </html>
